@@ -6,389 +6,355 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#f5f1e8">
 
 <title>Little Paws</title>
 
 <style>
 
-* { box-sizing: border-box; }
+:root {
+
+  --cream:#f5f1e8;
+
+  --white:#fffdf8;
+
+  --sage:#879b7b;
+
+  --sage-light:#e7eddf;
+
+  --green:#536b50;
+
+  --brown:#685d50;
+
+  --pink:#f1dfdc;
+
+  --lavender:#e9e3f0;
+
+}
+
+* { box-sizing:border-box; }
 
 body {
 
-  margin: 0;
+  margin:0;
 
-  background: #171719;
+  background:var(--cream);
 
-  color: #f9e9e5;
+  color:var(--brown);
 
-  font-family: system-ui, sans-serif;
-
-}
-
-button { font: inherit; cursor: pointer; }
-
-.app {
-
-  max-width: 600px;
-
-  min-height: 100vh;
-
-  margin: auto;
-
-  padding: 20px 18px 35px;
-
-  background: linear-gradient(#293238, #171719 48%);
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
 
 }
 
-.topbar {
+header { text-align:center;padding:24px 12px 12px; }
 
-  display: flex;
+header h1 { margin:0;color:var(--green);font-size:32px; }
 
-  align-items: center;
+header p { margin:6px 0;color:#969487;font-size:14px; }
 
-  justify-content: space-between;
+main { max-width:550px;margin:auto;padding:10px 15px 40px; }
 
-  padding: 5px 5px 20px;
+.card {
 
-}
+  background:var(--white);
 
-.roundButton {
+  border-radius:23px;
 
-  width: 57px;
+  padding:17px;
 
-  height: 57px;
+  margin:13px 0;
 
-  border-radius: 50%;
-
-  border: 2px solid #49353d;
-
-  background: #171719;
-
-  color: #ed5685;
-
-  font-size: 25px;
+  box-shadow:0 4px 15px #71684d12;
 
 }
 
-.coins {
+h2 { font-size:18px;margin:0 0 13px; }
 
-  font-size: 23px;
+.small { font-size:12px;color:#999487; }
 
-  font-weight: 750;
+.pet-scene {
 
-}
+  background:linear-gradient(145deg,#edf0e5,#e5ebdf);
 
-.sceneCard {
+  border-radius:20px;
 
-  position: relative;
+  text-align:center;
 
-  overflow: hidden;
+  padding:12px;
 
-  height: 390px;
+  position:relative;
 
-  border: 3px solid #a87975;
-
-  border-radius: 40px;
-
-  background: #a9d7e8;
-
-  box-shadow: inset 0 0 0 5px #d9eff0;
+  overflow:hidden;
 
 }
 
-#game {
+.pet-art {
 
-  position: absolute;
+  width:100%;
 
-  inset: 0;
+  height:270px;
 
-}
+  display:block;
 
-#game canvas {
-
-  width: 100%;
-
-  height: 100%;
-
-  display: block;
+  position:relative;
 
 }
 
-.status {
+.pet-art canvas {
 
-  position: absolute;
+  width:100%;
 
-  top: 15px;
+  height:100%;
 
-  left: 15px;
+  display:block;
 
-  right: 15px;
-
-  display: flex;
-
-  justify-content: space-between;
-
-  gap: 8px;
-
-  pointer-events: none;
+  touch-action:pan-y;
 
 }
 
-.statusPill {
+.pet-name { font-size:25px;font-weight:750;margin-top:5px; }
 
-  padding: 8px 12px;
+.pet-stage { color:var(--green);font-size:13px;margin-top:5px; }
 
-  border: 2px solid #a87975;
+.message {
 
-  border-radius: 30px;
+  text-align:center;
 
-  background: #38272f;
+  color:var(--green);
 
-  box-shadow: 0 3px 10px #0003;
+  font-size:13px;
 
-  font-size: 12px;
+  margin-top:12px;
 
-  font-weight: 700;
-
-}
-
-.petName {
-
-  position: absolute;
-
-  bottom: 15px;
-
-  left: 15px;
-
-  padding: 8px 15px;
-
-  border: 2px solid #a87975;
-
-  border-radius: 25px;
-
-  background: #38272f;
-
-  font-weight: 750;
+  min-height:18px;
 
 }
 
-.speech {
+.pet-tabs {
 
-  width: fit-content;
+  display:flex;
 
-  max-width: 90%;
+  gap:8px;
 
-  margin: 24px auto;
+  overflow-x:auto;
 
-  padding: 15px 22px;
-
-  text-align: center;
-
-  border: 2px solid #a87975;
-
-  border-radius: 30px;
-
-  background: #38272f;
-
-  font-size: 16px;
+  padding:3px 1px 10px;
 
 }
 
-.panel {
+.pet-tab {
 
-  margin-top: 18px;
+  flex-shrink:0;
 
-  padding: 18px;
+  border:0;
 
-  border: 2px solid #a87975;
+  border-radius:14px;
 
-  border-radius: 30px;
+  padding:10px 13px;
 
-  background: #38272f;
+  background:var(--sage-light);
 
-}
+  color:var(--green);
 
-.growthTop {
+  font:inherit;
 
-  display: flex;
-
-  justify-content: space-between;
-
-  font-weight: 750;
+  cursor:pointer;
 
 }
 
-.muted { color: #a9999d; }
+.pet-tab.selected { background:var(--sage);color:white; }
 
-.progress {
+.stats { display:grid;gap:12px; }
 
-  height: 13px;
+.stat-top {
 
-  margin: 12px 0;
+  display:flex;
 
-  overflow: hidden;
+  justify-content:space-between;
 
-  border: 2px solid #a87975;
-
-  border-radius: 20px;
-
-  background: #49353d;
+  font-size:13px;
 
 }
 
-.progressFill {
+.track {
 
-  width: 35%;
+  height:10px;
 
-  height: 100%;
+  background:#eeece5;
 
-  border-radius: 20px;
+  border-radius:20px;
 
-  background: linear-gradient(90deg, #f18bab, #df3f75);
+  overflow:hidden;
 
-  transition: width .4s;
-
-}
-
-.stats {
-
-  display: flex;
-
-  flex-wrap: wrap;
-
-  justify-content: center;
-
-  gap: 8px;
-
-  margin: 22px 0;
+  margin-top:5px;
 
 }
 
-.stat {
+.fill { height:100%;background:#a7b996;border-radius:20px; }
 
-  padding: 8px 12px;
+.care-grid {
 
-  border: 2px solid #594149;
+  display:grid;
 
-  border-radius: 25px;
+  grid-template-columns:repeat(3,1fr);
 
-  background: #38272f;
-
-  color: #c0adb2;
-
-  font-size: 13px;
-
-  font-weight: 700;
+  gap:9px;
 
 }
 
-.actions {
+.care-button {
 
-  display: grid;
+  border:0;
 
-  grid-template-columns: repeat(4, 1fr);
+  border-radius:15px;
 
-  gap: 10px;
+  background:#edf0e6;
 
-}
+  color:var(--green);
 
-.action {
+  padding:12px 4px;
 
-  min-height: 105px;
+  font:inherit;
 
-  border: 2px solid #a87975;
+  font-size:12px;
 
-  border-bottom-width: 5px;
-
-  border-radius: 25px;
-
-  background: linear-gradient(#75666b, #38272f 55%);
-
-  color: #f9e9e5;
-
-  font-weight: 750;
-
-  font-size: 13px;
+  cursor:pointer;
 
 }
 
-.action span {
+.care-button .emoji {
 
-  display: block;
+  display:block;
 
-  font-size: 27px;
+  font-size:25px;
 
-  margin-bottom: 8px;
-
-}
-
-.action.primary {
-
-  background: linear-gradient(#f58bab, #df3f75);
+  margin-bottom:5px;
 
 }
 
-.feature {
+.care-button.done { background:#dfe9dc;color:#71816a; }
 
-  margin-top: 22px;
+.care-button:disabled { opacity:.8; }
 
-  padding: 18px;
+.task-count { color:#829275;font-size:13px;margin-bottom:12px; }
 
-  border: 3px solid #a87975;
+input,select {
 
-  border-radius: 28px;
+  display:block;
 
-  background: linear-gradient(110deg, #9875bd, #7550a2);
+  width:100%;
 
-  display: flex;
+  padding:13px;
 
-  gap: 15px;
+  margin:7px 0 13px;
 
-  align-items: center;
+  border:0;
 
-}
+  border-radius:12px;
 
-.featureIcon { font-size: 35px; }
+  background:#f0eee7;
 
-.feature strong { font-size: 18px; }
+  color:var(--brown);
 
-.festival {
-
-  margin-top: 22px;
-
-  padding: 22px;
-
-  border: 2px solid #a87975;
-
-  border-radius: 30px;
-
-  background: #38272f;
+  font:inherit;
 
 }
 
-.festivalTitle {
+button.primary {
 
-  font-size: 19px;
+  border:0;
 
-  font-weight: 800;
+  border-radius:13px;
 
-  margin-bottom: 8px;
+  background:var(--sage);
+
+  color:white;
+
+  padding:13px 17px;
+
+  width:100%;
+
+  font:inherit;
+
+  cursor:pointer;
+
+}
+
+button.secondary {
+
+  border:0;
+
+  border-radius:12px;
+
+  background:var(--lavender);
+
+  color:#6d607e;
+
+  padding:10px 13px;
+
+  font:inherit;
+
+  cursor:pointer;
 
 }
 
-@media (max-width: 370px) {
+.animal-grid {
 
-  .sceneCard { height: 340px; }
+  display:grid;
 
-  .action { min-height: 90px; font-size: 11px; }
+  grid-template-columns:repeat(3,1fr);
 
-  .action span { font-size: 23px; }
-
-  .statusPill { font-size: 10px; padding: 7px; }
+  gap:8px;
 
 }
+
+.animal-option {
+
+  background:#f0eee7;
+
+  border:2px solid transparent;
+
+  border-radius:14px;
+
+  padding:10px 3px;
+
+  text-align:center;
+
+  color:var(--brown);
+
+  font:inherit;
+
+  font-size:12px;
+
+  cursor:pointer;
+
+}
+
+.animal-option .emoji {
+
+  display:block;
+
+  font-size:28px;
+
+  margin-bottom:5px;
+
+}
+
+.animal-option.selected {
+
+  border-color:var(--sage);
+
+  background:var(--sage-light);
+
+}
+
+.section-note { font-size:12px;color:#999487;margin:-5px 0 13px; }
+
+footer { text-align:center;color:#aaa394;font-size:12px;padding:12px; }
+
+.hidden { display:none; }
 
 </style>
 
@@ -396,221 +362,273 @@ button { font: inherit; cursor: pointer; }
 
 <body>
 
-<div class="app">
+<header>
 
-  <div class="topbar">
+  <h1>🐾 Little Paws</h1>
 
-    <button class="roundButton" onclick="say('Your wardrobe is coming soon! 👒')">♟</button>
+  <p>A little love goes a long way ♡</p>
 
-    <div class="coins">🪙 <span id="coins">210</span></div>
+</header>
 
-    <button class="roundButton" onclick="say('Your settings are coming soon! ⚙️')">⚙</button>
+<main>
 
-  </div>
+<section class="card">
 
-  <div class="sceneCard">
+  <h2>♡ My little family</h2>
 
-    <div id="game"></div>
+  <div class="pet-tabs" id="petTabs"></div>
 
-    <div class="status">
+  <div class="pet-scene">
 
-      <div class="statusPill">Energy 💗💗💗💗</div>
+    <div class="pet-art" id="petArt"></div>
 
-      <div class="statusPill">Spirit 💛💛💛💛</div>
+    <div class="pet-name" id="petName">Willow</div>
 
-    </div>
-
-    <div class="petName">Mochi 🦉</div>
+    <div class="pet-stage" id="petStage">Baby owl · 0 days old</div>
 
   </div>
 
-  <div class="speech" id="speech">
+  <div class="message" id="message">
 
-    Little wings, big adventures! 💕
-
-  </div>
-
-  <div class="panel">
-
-    <div class="growthTop">
-
-      <span id="stage">Hatchling</span>
-
-      <span class="muted">Mochi</span>
-
-    </div>
-
-    <div class="progress">
-
-      <div class="progressFill" id="growth"></div>
-
-    </div>
-
-    <div class="muted" id="growthText">
-
-      Keep caring for Mochi to help them grow!
-
-    </div>
+    Welcome to your cozy little home! ♡
 
   </div>
 
-  <div class="stats">
+</section>
 
-    <div class="stat">🥕 <span id="snacks">0</span> snacks</div>
+<section class="card">
 
-    <div class="stat">🍰 <span id="treats">0</span> treats</div>
+  <h2>🌷 Daily care routine</h2>
 
-    <div class="stat">🥣 <span id="bowls">0</span> bowls used</div>
+  <div class="task-count" id="taskCount"></div>
 
-  </div>
+  <div class="care-grid" id="careGrid"></div>
 
-  <div class="actions">
+  <div class="message" id="taskMessage"></div>
 
-    <button class="action primary" onclick="care('feed')">
+</section>
 
-      <span>🍴</span>Feed
+<section class="card">
 
-    </button>
+  <h2>♡ Pet needs</h2>
 
-    <button class="action" onclick="care('pet')">
+  <div class="stats" id="stats"></div>
 
-      <span>✋</span>Pet
+</section>
 
-    </button>
+<section class="card">
 
-    <button class="action" onclick="care('play')">
+  <h2>📖 My collection</h2>
 
-      <span>🎾</span>Play
+  <p class="section-note">All your adopted animals live here.</p>
 
-    </button>
+  <div class="pet-tabs" id="collection"></div>
 
-    <button class="action" onclick="care('sleep')">
+</section>
 
-      <span>🌙</span>Tuck in
+<section class="card">
 
-    </button>
+  <h2>🏡 Adopt a new friend</h2>
 
-  </div>
+  <label for="petNameInput">Give your pet a name</label>
 
-  <div class="feature" onclick="say('Little games are coming soon! ⭐')">
+  <input id="petNameInput" maxlength="20" placeholder="Enter a name...">
 
-    <div class="featureIcon">⭐</div>
+  <h2 style="margin-top:8px">Choose an animal</h2>
 
-    <div>
+  <p class="section-note">Pick your favorite variety!</p>
 
-      <strong>Little games</strong>
+  <div class="animal-grid" id="animalGrid"></div>
 
-      <div>Earn coins and have adventures.</div>
+  <p class="small" id="selectedAnimalText">
 
-    </div>
+    Selected: Great horned owl
 
-  </div>
+  </p>
 
-  <div class="festival">
+  <button class="primary" onclick="adopt()">
 
-    <div class="festivalTitle">❄️ Winter festival</div>
+    ♡ Adopt my new friend
 
-    <div class="muted">A little seasonal magic is on its way!</div>
+  </button>
 
-  </div>
+</section>
 
-</div>
+<footer>Made with love · Little Paws 🐾</footer>
+
+</main>
+
+<!-- Three.js 3D ENGINE -->
 
 <script type="module">
 
 import * as THREE from
 
-'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
-// ---------- WORLD ----------
+/* --------------------------------
+
+   3D PET ENGINE
+
+-------------------------------- */
+
+const petContainer = document.getElementById("petArt");
 
 const scene = new THREE.Scene();
 
-scene.background = new THREE.Color('#a9d9e9');
+scene.background = new THREE.Color("#e9eee2");
 
 const camera = new THREE.PerspectiveCamera(
 
-  36, 1, 0.1, 100
+  35,
+
+  1,
+
+  0.1,
+
+  100
 
 );
 
-camera.position.set(0, 6.2, 10);
+camera.position.set(0,1.4,6.8);
 
-camera.lookAt(0, 1, 0);
+camera.lookAt(0,0.9,0);
 
 const renderer = new THREE.WebGLRenderer({
 
-  antialias: true,
+  antialias:true,
 
-  alpha: false
+  alpha:false
 
 });
 
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
 
 renderer.shadowMap.enabled = true;
 
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-document.getElementById('game').appendChild(renderer.domElement);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9b81, 2));
+renderer.toneMappingExposure = 1.2;
 
-const sun = new THREE.DirectionalLight(0xffffff, 2.5);
+petContainer.appendChild(renderer.domElement);
 
-sun.position.set(-4, 8, 5);
+function resizeScene() {
 
-sun.castShadow = true;
+  const width = petContainer.clientWidth;
 
-scene.add(sun);
+  const height = petContainer.clientHeight;
 
-function mat(color, roughness = 0.9) {
+  if (!width || !height) return;
 
-  return new THREE.MeshStandardMaterial({ color, roughness });
+  camera.aspect = width/height;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(width,height,false);
 
 }
 
-const colors = {
+new ResizeObserver(resizeScene).observe(petContainer);
 
-  grass: mat('#9ecb78'),
+resizeScene();
 
-  hill: mat('#b6d58b'),
+/* Lighting */
 
-  trunk: mat('#a87961'),
+scene.add(new THREE.HemisphereLight(
 
-  leaf: mat('#83b878'),
+  0xffffff,
 
-  cream: mat('#fff0dd'),
+  0xaaa18c,
 
-  feather: mat('#d9b18c'),
+  2
 
-  brown: mat('#b88962'),
+));
 
-  darkBrown: mat('#916849'),
+const sunlight = new THREE.DirectionalLight(
 
-  pink: mat('#f2c0b6'),
+  0xffffff,
 
-  gold: mat('#dcae68'),
+  3
 
-  black: mat('#171721', 0.2),
+);
 
-  white: mat('#ffffff', 0.2)
+sunlight.position.set(-3,6,5);
 
-};
+sunlight.castShadow = true;
 
-function sphere(parent, x, y, z, sx, sy, sz, material) {
+scene.add(sunlight);
+
+const fillLight = new THREE.PointLight(
+
+  0xffe6d5,
+
+  35,
+
+  15
+
+);
+
+fillLight.position.set(3,2,4);
+
+scene.add(fillLight);
+
+/* Ground */
+
+const ground = new THREE.Mesh(
+
+  new THREE.CircleGeometry(1.35,48),
+
+  new THREE.MeshStandardMaterial({
+
+    color:"#d6dfcd",
+
+    roughness:1
+
+  })
+
+);
+
+ground.rotation.x = -Math.PI/2;
+
+ground.position.y = -0.02;
+
+ground.scale.set(1.3,0.65,1);
+
+scene.add(ground);
+
+/* Materials */
+
+function material(color,roughness=0.85) {
+
+  return new THREE.MeshStandardMaterial({
+
+    color,
+
+    roughness
+
+  });
+
+}
+
+/* Geometry helpers */
+
+function sphere(parent,x,y,z,sx,sy,sz,color) {
 
   const mesh = new THREE.Mesh(
 
-    new THREE.SphereGeometry(1, 32, 24),
+    new THREE.SphereGeometry(1,32,24),
 
-    material
+    material(color)
 
   );
 
-  mesh.position.set(x, y, z);
+  mesh.position.set(x,y,z);
 
-  mesh.scale.set(sx, sy, sz);
+  mesh.scale.set(sx,sy,sz);
 
   mesh.castShadow = true;
 
@@ -622,17 +640,21 @@ function sphere(parent, x, y, z, sx, sy, sz, material) {
 
 }
 
-function makeBox(parent, x, y, z, sx, sy, sz, material) {
+function cone(parent,x,y,z,radius,height,color,rotation=0) {
 
   const mesh = new THREE.Mesh(
 
-    new THREE.BoxGeometry(sx, sy, sz),
+    new THREE.ConeGeometry(radius,height,24),
 
-    material
+    material(color)
 
   );
 
-  mesh.position.set(x, y, z);
+  mesh.position.set(x,y,z);
+
+  mesh.rotation.z = rotation;
+
+  mesh.castShadow = true;
 
   parent.add(mesh);
 
@@ -640,651 +662,1317 @@ function makeBox(parent, x, y, z, sx, sy, sz, material) {
 
 }
 
-// Ground
+function cylinder(parent,x,y,z,r1,r2,height,color) {
 
-const ground = new THREE.Mesh(
+  const mesh = new THREE.Mesh(
 
-  new THREE.CircleGeometry(5, 80),
+    new THREE.CylinderGeometry(r1,r2,height,24),
 
-  colors.grass
-
-);
-
-ground.rotation.x = -Math.PI / 2;
-
-ground.position.y = -0.1;
-
-ground.receiveShadow = true;
-
-scene.add(ground);
-
-// Rolling background hills
-
-for (let i = 0; i < 5; i++) {
-
-  const hill = sphere(
-
-    scene,
-
-    -4 + i * 2,
-
-    0.1,
-
-    -4.1,
-
-    2.1, 1.2, 0.55,
-
-    colors.hill
+    material(color)
 
   );
 
+  mesh.position.set(x,y,z);
+
+  mesh.castShadow = true;
+
+  parent.add(mesh);
+
+  return mesh;
+
 }
 
-// Trees
+function wing(parent,x,y,z,color,side=1) {
 
-function tree(x, z, size) {
+  const w = sphere(
+
+    parent,x,y,z,
+
+    0.18,0.43,0.10,color
+
+  );
+
+  w.rotation.z = side * -0.65;
+
+  for(let i=0;i<3;i++) {
+
+    sphere(
+
+      parent,
+
+      x+side*(0.08+i*0.045),
+
+      y-0.13+i*0.13,
+
+      z-0.07,
+
+      0.09,0.18,0.06,color
+
+    );
+
+  }
+
+}
+
+function eyes(parent) {
+
+  for(const x of [-0.19,0.19]) {
+
+    sphere(parent,x,1.16,0.48,0.105,0.12,0.07,"#fffdf5");
+
+    sphere(parent,x,1.16,0.545,0.060,0.075,0.035,"#443b35");
+
+    sphere(parent,x-0.018,1.19,0.57,0.022,0.025,0.015,"#ffffff");
+
+  }
+
+  // Little nose
+
+  sphere(parent,0,0.99,0.55,0.055,0.04,0.035,"#9a7469");
+
+  // Rosy cheeks
+
+  sphere(parent,-0.35,1.00,0.47,0.10,0.055,0.025,"#eab9ae");
+
+  sphere(parent,0.35,1.00,0.47,0.10,0.055,0.025,"#eab9ae");
+
+}
+
+/* Animal colors */
+
+function animalColor(name) {
+
+  const colors = {
+
+    "Great horned owl":"#aa8060",
+
+    "Snowy owl":"#eeeae1",
+
+    "Blue-feathered owl":"#92afc8",
+
+    "Green-feathered owl":"#a3b99a",
+
+    "Lavender owl":"#b9a5ce",
+
+    "Brown owl":"#8b6954",
+
+    "Deer":"#bd926c",
+
+    "Giraffe":"#d9b65c",
+
+    "Fox":"#d98c5b",
+
+    "Bunny":"#e7d6ca",
+
+    "Red panda":"#c77d5a",
+
+    "Hedgehog":"#b99a7c",
+
+    "Parrot":"#81b98b",
+
+    "Penguin":"#343e4b",
+
+    "Flamingo":"#e9a3b1",
+
+    "Duck":"#e8d68c",
+
+    "Turtle":"#8caa78",
+
+    "Whale":"#719bb7",
+
+    "Jellyfish":"#c7a5d8",
+
+    "Dolphin":"#87b3c6",
+
+    "Seal":"#a8a9a5",
+
+    "Otter":"#9b8069",
+
+    "Dragon":"#8da77e",
+
+    "Phoenix":"#d78b54",
+
+    "Unicorn":"#e5d8e9",
+
+    "Griffin":"#c6a57a",
+
+    "Pegasus":"#e8e1e7",
+
+    "Axolotl":"#e6a5ae"
+
+  };
+
+  return colors[name] || "#b49b84";
+
+}
+
+/* --------------------------------
+
+   CREATE ANIMAL
+
+-------------------------------- */
+
+function createAnimal(name) {
 
   const group = new THREE.Group();
 
-  group.position.set(x, 0, z);
+  const color = animalColor(name);
 
-  group.scale.setScalar(size);
+  const isBird = [
 
-  scene.add(group);
+    "Great horned owl","Snowy owl",
 
-  const trunk = new THREE.Mesh(
+    "Blue-feathered owl","Green-feathered owl",
 
-    new THREE.CylinderGeometry(0.13, 0.2, 1.2, 16),
+    "Lavender owl","Brown owl","Parrot",
 
-    colors.trunk
+    "Penguin","Flamingo","Duck","Phoenix","Griffin"
+
+  ].includes(name);
+
+  const isWater = [
+
+    "Whale","Jellyfish","Dolphin","Seal",
+
+    "Otter","Turtle","Axolotl"
+
+  ].includes(name);
+
+  const isFantasy = [
+
+    "Dragon","Phoenix","Unicorn","Griffin","Pegasus"
+
+  ].includes(name);
+
+  const isOwl = name.toLowerCase().includes("owl");
+
+  const isBunny = name === "Bunny";
+
+  const isDeer = name === "Deer";
+
+  const isFox = name === "Fox";
+
+  const isGiraffe = name === "Giraffe";
+
+  const isHedgehog = name === "Hedgehog";
+
+  const isTurtle = name === "Turtle";
+
+  const isWhale = name === "Whale";
+
+  const isJelly = name === "Jellyfish";
+
+  const isDragon = name === "Dragon";
+
+  const isUnicorn = name === "Unicorn";
+
+  const isPhoenix = name === "Phoenix";
+
+  const isGriffin = name === "Griffin";
+
+  const isPegasus = name === "Pegasus";
+
+  const isAxolotl = name === "Axolotl";
+
+  const isPenguin = name === "Penguin";
+
+  const isFlamingo = name === "Flamingo";
+
+  const isDuck = name === "Duck";
+
+  const isParrot = name === "Parrot";
+
+  /* Body */
+
+  const bodyWidth = isWhale ? 0.95 : 0.53;
+
+  const bodyHeight = isWhale ? 0.48 : 0.62;
+
+  sphere(
+
+    group,0,0.65,0,
+
+    bodyWidth,bodyHeight,0.42,color
 
   );
 
-  trunk.position.y = 0.5;
+  /* Head */
 
-  group.add(trunk);
+  const headColor = isPenguin ? "#333e4b" : color;
 
-  sphere(group, 0, 1.35, 0, 0.8, 0.9, 0.8, colors.leaf);
+  sphere(
 
-  sphere(group, -0.45, 1.15, 0.1, 0.48, 0.5, 0.48, colors.leaf);
+    group,0,1.13,0.08,
 
-  sphere(group, 0.45, 1.5, 0, 0.5, 0.55, 0.5, colors.leaf);
-
-}
-
-tree(-3.5, -2.7, 0.9);
-
-tree(3.5, -2.8, 0.8);
-
-// Flowers
-
-function flower(x, z, color) {
-
-  const group = new THREE.Group();
-
-  group.position.set(x, 0, z);
-
-  scene.add(group);
-
-  const stem = makeBox(
-
-    group, 0, 0.18, 0, 0.04, 0.36, 0.04, colors.leaf
+    0.53,0.50,0.48,headColor
 
   );
 
-  for (let i = 0; i < 5; i++) {
+  /* Belly */
 
-    const a = i * Math.PI * 2 / 5;
+  if(!isOwl && !isWhale && !isJelly) {
 
     sphere(
 
-      group,
+      group,0,0.60,0.38,
 
-      Math.cos(a) * 0.13,
+      0.36,0.38,0.13,
 
-      0.4,
+      isPenguin ? "#f5eee2" :
 
-      Math.sin(a) * 0.13,
+      isTurtle ? "#b9c69a" :
 
-      0.11, 0.07, 0.11,
-
-      mat(color)
+      "#eee0cf"
 
     );
 
   }
 
-  sphere(group, 0, 0.42, 0, 0.075, 0.06, 0.075, colors.gold);
+  /* Face */
 
-}
+  if(isOwl || isBird) {
 
-flower(-3, 0.5, '#f5a9c1');
+    if(isOwl) {
 
-flower(-2.5, -1.4, '#fff0d1');
+      for(const x of [-0.20,0.20]) {
 
-flower(3, 0.5, '#b99bdf');
+        sphere(group,x,1.16,0.43,
 
-flower(2.7, -1.5, '#f5a9c1');
+          0.23,0.25,0.10,"#e9dfcf");
 
-flower(0, -3.4, '#fff0d1');
+      }
 
-// ---------- MOCHI THE OWL ----------
+      cone(group,0,0.91,0.53,
 
-const owl = new THREE.Group();
+        0.09,0.20,"#d6a45d");
 
-scene.add(owl);
+    }
 
-const bodyMat = mat('#bd936d');
+    if(isParrot) {
 
-const faceMat = mat('#f8e9d8');
+      cone(group,0,0.99,0.53,
 
-const wingMat = mat('#a77c59');
+        0.17,0.30,"#e6a65e");
 
-const eyeRingMat = mat('#dfc5a5');
+    }
 
-const pupilMat = mat('#171522', 0.12);
+    if(isDuck) {
 
-const beakMat = mat('#e4b78b');
+      sphere(group,0,0.98,0.55,
 
-const body = sphere(
+        0.20,0.09,0.12,"#e9a34f");
 
-  owl, 0, 0.9, 0,
+    }
 
-  0.68, 0.82, 0.56,
+    if(isPenguin) {
 
-  bodyMat
+      sphere(group,0,0.92,0.45,
 
-);
+        0.29,0.38,0.10,"#fff8e9");
 
-sphere(
+    }
 
-  owl, 0, 1.65, 0.03,
+    if(isFlamingo) {
 
-  0.69, 0.67, 0.58,
+      cylinder(group,0,1.65,0.10,
 
-  bodyMat
+        0.09,0.10,0.70,color);
 
-);
+      sphere(group,0,2.00,0.12,
 
-// Soft cream face
+        0.24,0.20,0.23,color);
 
-sphere(
+      cone(group,0,1.86,0.32,
 
-  owl, 0, 1.65, 0.48,
+        0.08,0.22,"#d77c91");
 
-  0.57, 0.53, 0.18,
+    }
 
-  faceMat
+  } else if(isWater) {
 
-);
+    if(isWhale || name==="Dolphin") {
 
-// Layered feather shapes around head
+      sphere(group,0,0.98,0.47,
 
-const featherMat = mat('#e9d1b5');
+        0.28,0.18,0.18,color);
 
-for (let i = 0; i < 18; i++) {
+    }
 
-  const angle = (i / 18) * Math.PI * 2;
+    if(isAxolotl) {
 
-  const x = Math.cos(angle) * 0.59;
+      for(const side of [-1,1]) {
 
-  const y = 1.65 + Math.sin(angle) * 0.57;
+        for(let i=0;i<3;i++) {
 
-  const feather = sphere(
+          sphere(
 
-    owl, x, y, 0.08,
+            group,
 
-    0.10, 0.17, 0.07,
+            side*(0.45+i*0.07),
 
-    i % 2 === 0 ? featherMat : bodyMat
+            1.12+i*0.09,
 
-  );
+            0.10,
 
-  feather.rotation.z = -angle;
+            0.10,0.08,0.08,
 
-}
+            "#e98ca8"
 
-// Tiny feather tufts
+          );
 
-for (const side of [-1, 1]) {
+        }
 
-  const tuft = sphere(
+      }
 
-    owl, side * 0.46, 2.16, 0,
+    }
 
-    0.15, 0.28, 0.14,
+  }
 
-    bodyMat
+  /* Eyes */
 
-  );
+  if(!isFlamingo) eyes(group);
 
-  tuft.rotation.z = side * -0.45;
+  /* Ears */
 
-}
+  if(isBunny) {
 
-// Eyes
+    for(const x of [-0.28,0.28]) {
 
-const eyes = [];
+      const ear = sphere(
 
-for (const side of [-1, 1]) {
+        group,x,1.65,0.04,
 
-  const x = side * 0.27;
+        0.13,0.38,0.12,color
 
-  sphere(
+      );
 
-    owl, x, 1.7, 0.61,
+      ear.rotation.z = x * -0.7;
 
-    0.255, 0.29, 0.09,
+      sphere(
 
-    eyeRingMat
+        group,x,1.66,0.13,
 
-  );
+        0.07,0.28,0.035,"#edb7b5"
 
-  sphere(
+      );
 
-    owl, x, 1.7, 0.67,
+    }
 
-    0.215, 0.245, 0.09,
+  }
 
-    colors.white
+  if(isFox || isDeer || isGiraffe || isHedgehog) {
 
-  );
+    for(const x of [-0.32,0.32]) {
 
-  const pupil = sphere(
+      cone(group,x,1.54,0.04,
 
-    owl, x, 1.7, 0.745,
+        0.15,0.38,color,x*1.4);
 
-    0.175, 0.20, 0.075,
+    }
 
-    pupilMat
+  }
 
-  );
+  /* Deer antlers */
 
-  eyes.push(pupil);
+  if(isDeer) {
 
-  // Eye shine
+    for(const side of [-1,1]) {
 
-  sphere(
+      cylinder(group,side*0.30,1.65,0.02,
 
-    owl, x - 0.055, 1.79, 0.812,
+        0.045,0.06,0.40,"#c5a47a");
 
-    0.048, 0.055, 0.025,
+      cylinder(group,side*0.42,1.84,0.02,
 
-    colors.white
+        0.025,0.035,0.28,"#c5a47a");
 
-  );
+    }
 
-  sphere(
+  }
 
-    owl, x + 0.06, 1.65, 0.81,
+  /* Giraffe neck and spots */
 
-    0.018, 0.02, 0.015,
+  if(isGiraffe) {
 
-    colors.white
+    cylinder(group,0,1.60,0,
 
-  );
+      0.18,0.22,0.85,color);
 
-}
+    for(let i=0;i<7;i++) {
 
-// Beak
+      sphere(
 
-const beak = new THREE.Mesh(
+        group,
 
-  new THREE.ConeGeometry(0.12, 0.22, 5),
+        Math.sin(i*2)*0.35,
 
-  beakMat
+        0.48+(i%3)*0.28,
 
-);
+        0.37,
 
-beak.position.set(0, 1.43, 0.75);
+        0.08,0.09,0.04,
 
-beak.rotation.x = 0.15;
+        "#a66f3f"
 
-owl.add(beak);
+      );
 
-// Belly fluff
+    }
 
-for (let i = 0; i < 5; i++) {
+  }
 
-  const x = (i - 2) * 0.16;
+  /* Hedgehog spines */
 
-  sphere(
+  if(isHedgehog) {
 
-    owl, x, 0.85, 0.53,
+    for(let i=0;i<24;i++) {
 
-    0.055, 0.09, 0.035,
+      const angle = i*Math.PI*2/24;
 
-    faceMat
+      cone(
 
-  );
+        group,
 
-}
+        Math.cos(angle)*0.37,
 
-// Wings
+        0.75+Math.sin(angle)*0.38,
 
-const wings = [];
+        -0.08,
 
-for (const side of [-1, 1]) {
+        0.07,0.25,"#80614d",angle
 
-  const wing = sphere(
+      );
 
-    owl,
+    }
 
-    side * 0.59, 0.95, 0.12,
+  }
 
-    0.19, 0.44, 0.29,
+  /* Turtle shell */
 
-    wingMat
+  if(isTurtle) {
 
-  );
+    sphere(group,0,0.90,-0.18,
 
-  wing.rotation.z = side * -0.18;
+      0.62,0.35,0.40,"#617e57");
 
-  wings.push(wing);
+    for(let i=0;i<5;i++) {
 
-  // Feather markings on wings
+      sphere(
 
-  for (let i = 0; i < 4; i++) {
+        group,
 
-    sphere(
+        Math.sin(i*1.3)*0.34,
 
-      owl,
+        0.93,
 
-      side * (0.61 + i * 0.015),
+        Math.cos(i*1.3)*0.20-0.20,
 
-      0.72 + i * 0.15,
+        0.16,0.12,0.12,
 
-      0.34,
+        "#a1b28a"
 
-      0.035, 0.09, 0.025,
+      );
 
-      featherMat
+    }
+
+  }
+
+  /* Wings */
+
+  if(isBird || isFantasy) {
+
+    wing(group,-0.49,0.70,-0.12,
+
+      isPhoenix ? "#d98c4f" : color,-1);
+
+    wing(group,0.49,0.70,-0.12,
+
+      isPhoenix ? "#d98c4f" : color,1);
+
+  }
+
+  /* Dragon wings */
+
+  if(isDragon || isGriffin || isPegasus) {
+
+    for(const side of [-1,1]) {
+
+      const w = sphere(
+
+        group,side*0.65,1.05,-0.25,
+
+        0.38,0.48,0.09,
+
+        isDragon ? "#748f70" : "#e8dfe6"
+
+      );
+
+      w.rotation.z=side*0.5;
+
+    }
+
+  }
+
+  /* Fantasy horns */
+
+  if(isDragon || isUnicorn) {
+
+    cone(
+
+      group,0,1.68,0.02,
+
+      0.12,0.45,
+
+      isUnicorn ? "#e6c9df" : "#d8c6a2"
 
     );
 
   }
 
-}
+  /* Dragon tail */
 
-// Feet
+  if(isDragon) {
 
-const feet = [];
+    const tail = sphere(
 
-for (const side of [-1, 1]) {
+      group,0.65,0.48,-0.18,
 
-  const foot = new THREE.Group();
-
-  foot.position.set(side * 0.28, 0.15, 0.17);
-
-  owl.add(foot);
-
-  feet.push(foot);
-
-  sphere(foot, 0, 0, 0, 0.14, 0.11, 0.15, colors.gold);
-
-  for (let i = -1; i <= 1; i++) {
-
-    sphere(
-
-      foot, i * 0.09, -0.045, 0.11,
-
-      0.045, 0.045, 0.12,
-
-      colors.gold
+      0.55,0.13,0.15,color
 
     );
 
+    tail.rotation.z=-0.45;
+
+    cone(group,1.05,0.22,-0.18,
+
+      0.15,0.32,"#d4b98d");
+
   }
 
+  /* Unicorn / Pegasus tail */
+
+  if(isUnicorn || isPegasus) {
+
+    sphere(group,0.55,0.50,-0.25,
+
+      0.30,0.13,0.15,"#d6b4d5");
+
+  }
+
+  /* Whale tail */
+
+  if(isWhale) {
+
+    for(const side of [-1,1]) {
+
+      sphere(
+
+        group,side*0.92,0.65,-0.05,
+
+        0.38,0.12,0.22,color
+
+      );
+
+    }
+
+  }
+
+  /* Jellyfish tentacles */
+
+  if(isJelly) {
+
+    for(let i=0;i<7;i++) {
+
+      cylinder(
+
+        group,
+
+        (i-3)*0.14,0.15,0,
+
+        0.025,0.035,0.75,
+
+        "#b89bcd"
+
+      );
+
+    }
+
+    sphere(group,0,0.90,0,
+
+      0.65,0.45,0.48,"#c4a4d5");
+
+  }
+
+  /* Animal legs */
+
+  if(!isWhale && !isJelly && !isFlamingo) {
+
+    for(const x of [-0.32,0.32]) {
+
+      for(const z of [-0.18,0.23]) {
+
+        cylinder(
+
+          group,x,0.25,z,
+
+          0.10,0.12,0.43,color
+
+        );
+
+      }
+
+    }
+
+  }
+
+  if(isFlamingo) {
+
+    for(const x of [-0.18,0.18]) {
+
+      cylinder(group,x,0.15,0,
+
+        0.035,0.035,0.75,"#d98e9e");
+
+    }
+
+  }
+
+  /* Small wings and fins for sea creatures */
+
+  if(isWhale || name==="Dolphin") {
+
+    for(const side of [-1,1]) {
+
+      const fin = sphere(
+
+        group,side*0.75,0.48,0,
+
+        0.30,0.10,0.20,color
+
+      );
+
+      fin.rotation.z=side*0.3;
+
+    }
+
+  }
+
+  /* Tail for land animals */
+
+  if(isFox || name==="Red panda" || name==="Otter") {
+
+    const tail=sphere(
+
+      group,0.60,0.55,-0.30,
+
+      0.45,0.15,0.15,
+
+      isFox ? "#f0e1d2" : color
+
+    );
+
+    tail.rotation.z=-0.35;
+
+  }
+
+  return group;
+
 }
 
-// ---------- OWL BEHAVIOR ----------
+/* --------------------------------
 
-let targetX = 0;
+   PET GROWTH AND ANIMATION
 
-let targetZ = 0;
+-------------------------------- */
 
-let sleeping = false;
+let currentPetModel = null;
 
-let playing = false;
+let currentPetIdentity = "";
 
-let petTimer = 0;
+function displayPet(animal,stage) {
 
-let snackCount = 0;
+  const identity = animal+"-"+stage;
 
-let treatCount = 0;
+  if(identity===currentPetIdentity) return;
 
-let bowlCount = 0;
+  currentPetIdentity=identity;
 
-let growth = 35;
+  if(currentPetModel) {
 
-let coins = 210;
+    scene.remove(currentPetModel);
 
-let time = 0;
+  }
 
-let walkTimer = 0;
+  currentPetModel=createAnimal(animal);
 
-function chooseDestination() {
+  const sizes = {
 
-  targetX = (Math.random() - 0.5) * 4.2;
+    Baby:0.72,
 
-  targetZ = (Math.random() - 0.5) * 4.2;
+    Juvenile:0.88,
+
+    Adult:1
+
+  };
+
+  const scale=sizes[stage] || 0.72;
+
+  currentPetModel.scale.setScalar(scale);
+
+  currentPetModel.position.y=0;
+
+  scene.add(currentPetModel);
 
 }
 
-chooseDestination();
+/* Animation */
 
-const clock = new THREE.Clock();
+let clock=new THREE.Clock();
 
 function animate() {
 
   requestAnimationFrame(animate);
 
-  const delta = Math.min(clock.getDelta(), 0.04);
+  const t=clock.getElapsedTime();
 
-  time += delta;
+  if(currentPetModel) {
 
-  if (!sleeping) {
+    currentPetModel.position.y=
 
-    const dx = targetX - owl.position.x;
+      Math.sin(t*2)*0.045;
 
-    const dz = targetZ - owl.position.z;
+    currentPetModel.rotation.y=
 
-    const distance = Math.hypot(dx, dz);
+      Math.sin(t*0.65)*0.55;
 
-    if (distance < 0.25) {
+  }
 
-      walkTimer += delta;
+  renderer.render(scene,camera);
 
-      if (walkTimer > 1.5) {
+}
 
-        chooseDestination();
+animate();
 
-        walkTimer = 0;
+/* --------------------------------
 
-      }
+   ORIGINAL LITTLE PAWS GAME
 
-    } else {
+-------------------------------- */
 
-      const speed = playing ? 1.1 : 0.48;
+const animals = [
 
-      owl.position.x += dx / distance * speed * delta;
+ {name:"Great horned owl",emoji:"🦉",group:"Owls"},
 
-      owl.position.z += dz / distance * speed * delta;
+ {name:"Snowy owl",emoji:"🦉",group:"Owls"},
 
-      const desiredAngle = Math.atan2(dx, dz);
+ {name:"Blue-feathered owl",emoji:"🦉",group:"Owls"},
 
-      let difference = desiredAngle - owl.rotation.y;
+ {name:"Green-feathered owl",emoji:"🦉",group:"Owls"},
 
-      difference = Math.atan2(
+ {name:"Lavender owl",emoji:"🦉",group:"Owls"},
 
-        Math.sin(difference),
+ {name:"Brown owl",emoji:"🦉",group:"Owls"},
 
-        Math.cos(difference)
+ {name:"Deer",emoji:"🦌",group:"Land"},
 
-      );
+ {name:"Giraffe",emoji:"🦒",group:"Land"},
 
-      owl.rotation.y += difference * Math.min(delta * 4, 1);
+ {name:"Fox",emoji:"🦊",group:"Land"},
+
+ {name:"Bunny",emoji:"🐰",group:"Land"},
+
+ {name:"Red panda",emoji:"🐼",group:"Land"},
+
+ {name:"Hedgehog",emoji:"🦔",group:"Land"},
+
+ {name:"Parrot",emoji:"🦜",group:"Birds"},
+
+ {name:"Penguin",emoji:"🐧",group:"Birds"},
+
+ {name:"Flamingo",emoji:"🦩",group:"Birds"},
+
+ {name:"Duck",emoji:"🦆",group:"Birds"},
+
+ {name:"Turtle",emoji:"🐢",group:"Ocean"},
+
+ {name:"Whale",emoji:"🐋",group:"Ocean"},
+
+ {name:"Jellyfish",emoji:"🪼",group:"Ocean"},
+
+ {name:"Dolphin",emoji:"🐬",group:"Ocean"},
+
+ {name:"Seal",emoji:"🦭",group:"Ocean"},
+
+ {name:"Otter",emoji:"🦦",group:"Ocean"},
+
+ {name:"Dragon",emoji:"🐉",group:"Fantasy"},
+
+ {name:"Phoenix",emoji:"🔥",group:"Fantasy"},
+
+ {name:"Unicorn",emoji:"🦄",group:"Fantasy"},
+
+ {name:"Griffin",emoji:"🦅",group:"Fantasy"},
+
+ {name:"Pegasus",emoji:"🐴",group:"Fantasy"},
+
+ {name:"Axolotl",emoji:"🦎",group:"Ocean"}
+
+];
+
+const tasks = [
+
+ {id:"feed",name:"Feed",emoji:"🍎",stat:"hunger",amount:25},
+
+ {id:"bathe",name:"Bathe",emoji:"🛁",stat:"clean",amount:25},
+
+ {id:"groom",name:"Groom",emoji:"🪮",stat:"clean",amount:15},
+
+ {id:"pet",name:"Pet",emoji:"💕",stat:"happiness",amount:20},
+
+ {id:"play",name:"Play",emoji:"🎾",stat:"happiness",amount:25},
+
+ {id:"bed",name:"Bedtime",emoji:"🌙",stat:"energy",amount:30}
+
+];
+
+const today = () =>
+
+  new Date().toLocaleDateString("en-CA");
+
+const freshNeeds = () => ({
+
+  hunger:85,
+
+  clean:90,
+
+  happiness:85,
+
+  energy:90,
+
+  thirst:85
+
+});
+
+let saved;
+
+try {
+
+  saved=JSON.parse(localStorage.getItem("littlePawsSave"));
+
+} catch(e) {
+
+  saved=null;
+
+}
+
+let family = saved?.family || [{
+
+  id:1,
+
+  name:"Willow",
+
+  animal:"Great horned owl",
+
+  emoji:"🦉",
+
+  born:Date.now(),
+
+  lastUpdate:Date.now(),
+
+  lastCareDate:today(),
+
+  completed:[],
+
+  ...freshNeeds()
+
+}];
+
+let active=0;
+
+let selectedAnimal="Great horned owl";
+
+function save() {
+
+  localStorage.setItem(
+
+    "littlePawsSave",
+
+    JSON.stringify({family})
+
+  );
+
+}
+
+function pet() {
+
+  return family[active];
+
+}
+
+function updateNeeds() {
+
+  const now=Date.now();
+
+  family.forEach(p=>{
+
+    const hours=Math.min(
+
+      (now-(p.lastUpdate||now))/3600000,
+
+      168
+
+    );
+
+    p.hunger=Math.max(0,p.hunger-hours*.8);
+
+    p.thirst=Math.max(0,p.thirst-hours*1.1);
+
+    p.clean=Math.max(0,p.clean-hours*.35);
+
+    p.happiness=Math.max(0,p.happiness-hours*.4);
+
+    p.energy=Math.max(0,p.energy-hours*.5);
+
+    p.lastUpdate=now;
+
+    if(p.lastCareDate!==today()) {
+
+      p.completed=[];
+
+      p.lastCareDate=today();
 
     }
 
-    owl.position.y = Math.abs(Math.sin(time * (playing ? 12 : 7))) * 0.07;
-
-    wings[0].rotation.z = 0.15 + Math.sin(time * 6) * 0.045;
-
-    wings[1].rotation.z = -0.15 - Math.sin(time * 6) * 0.045;
-
-    const blink = Math.sin(time * 2) > 0.985 ? 0.025 : 1;
-
-    eyes.forEach(eye => {
-
-      eye.scale.y += ((0.20 * blink) - eye.scale.y) * 0.3;
-
-    });
-
-  } else {
-
-    owl.position.y += (-0.08 - owl.position.y) * 0.06;
-
-    eyes.forEach(eye => {
-
-      eye.scale.y += (0.008 - eye.scale.y) * 0.2;
-
-    });
-
-  }
-
-  if (petTimer > 0) {
-
-    petTimer -= delta;
-
-    owl.rotation.z = Math.sin(time * 13) * 0.12;
-
-  } else {
-
-    owl.rotation.z *= 0.9;
-
-  }
-
-  renderer.render(scene, camera);
+  });
 
 }
 
-// ---------- CARE SYSTEM ----------
+function ageDays(p) {
 
-window.say = function(message) {
+  return Math.max(
 
-  document.getElementById('speech').textContent = message;
+    0,
 
-};
+    Math.floor((Date.now()-p.born)/86400000)
 
-window.care = function(action) {
-
-  const speech = document.getElementById('speech');
-
-  if (action === 'feed') {
-
-    snackCount++;
-
-    bowlCount++;
-
-    growth = Math.min(100, growth + 3);
-
-    coins += 2;
-
-    speech.textContent = 'Yummy! Mochi loved that little snack! 🍓';
-
-  }
-
-  if (action === 'pet') {
-
-    petTimer = 3;
-
-    treatCount++;
-
-    growth = Math.min(100, growth + 2);
-
-    speech.textContent = 'Mochi is so happy to see you! 💕';
-
-  }
-
-  if (action === 'play') {
-
-    sleeping = false;
-
-    playing = true;
-
-    chooseDestination();
-
-    growth = Math.min(100, growth + 2);
-
-    coins += 1;
-
-    speech.textContent = 'Wheee! Time to play! 🎾';
-
-    setTimeout(() => { playing = false; }, 5000);
-
-  }
-
-  if (action === 'sleep') {
-
-    sleeping = !sleeping;
-
-    playing = false;
-
-    speech.textContent = sleeping
-
-      ? 'Sweet dreams, little Mochi! 🌙'
-
-      : 'Good morning, Mochi! ☀️';
-
-  }
-
-  document.getElementById('snacks').textContent = snackCount;
-
-  document.getElementById('treats').textContent = treatCount;
-
-  document.getElementById('bowls').textContent = bowlCount;
-
-  document.getElementById('coins').textContent = coins;
-
-  document.getElementById('growth').style.width = growth + '%';
-
-  if (growth >= 100) {
-
-    document.getElementById('stage').textContent = 'Growing up!';
-
-    document.getElementById('growthText').textContent =
-
-      'Mochi is ready for the next growth stage!';
-
-  }
-
-};
-
-// ---------- RESIZE ----------
-
-function resize() {
-
-  const container = document.getElementById('game');
-
-  const width = container.clientWidth;
-
-  const height = container.clientHeight;
-
-  camera.aspect = width / height;
-
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(width, height);
+  );
 
 }
 
-new ResizeObserver(resize).observe(document.getElementById('game'));
+function stage(p) {
 
-resize();
+  const age=ageDays(p);
 
-animate();
+  if(age>=7) return "Adult";
+
+  if(age>=3) return "Juvenile";
+
+  return "Baby";
+
+}
+
+function render() {
+
+  updateNeeds();
+
+  const p=pet();
+
+  const age=ageDays(p);
+
+  const currentStage=stage(p);
+
+  /* NEW 3D PET DISPLAY */
+
+  displayPet(p.animal,currentStage);
+
+  document.getElementById("petName").textContent=p.name;
+
+  document.getElementById("petStage").textContent=
+
+    currentStage+" "+p.animal+" · "+age+" days old";
+
+  document.getElementById("petTabs").innerHTML=
+
+    family.map((x,i)=>
+
+      `<button class="pet-tab ${i===active?"selected":""}"
+
+      onclick="selectPet(${i})">
+
+      ${x.emoji} ${escapeText(x.name)}
+
+      </button>`
+
+    ).join("");
+
+  const stats=[
+
+    ["hunger","🍎","Hunger"],
+
+    ["thirst","💧","Thirst"],
+
+    ["clean","🛁","Cleanliness"],
+
+    ["happiness","💗","Happiness"],
+
+    ["energy","⚡","Energy"]
+
+  ];
+
+  document.getElementById("stats").innerHTML=
+
+    stats.map(([key,emoji,label])=>
+
+      `<div>
+
+      <div class="stat-top">
+
+      <span>${emoji} ${label}</span>
+
+      <span>${Math.round(p[key])}%</span>
+
+      </div>
+
+      <div class="track">
+
+      <div class="fill" style="width:${p[key]}%"></div>
+
+      </div>
+
+      </div>`
+
+    ).join("");
+
+  const done=p.completed||[];
+
+  document.getElementById("taskCount").textContent=
+
+    done.length+" of "+tasks.length+" daily tasks completed";
+
+  document.getElementById("careGrid").innerHTML=
+
+    tasks.map(t=>{
+
+      const finished=done.includes(t.id);
+
+      return `<button class="care-button ${finished?"done":""}"
+
+      ${finished?"disabled":""}
+
+      onclick="completeTask('${t.id}')">
+
+      <span class="emoji">${finished?"✓":t.emoji}</span>
+
+      ${t.name}<br>
+
+      ${finished?"Completed":"Daily task"}
+
+      </button>`;
+
+    }).join("");
+
+  document.getElementById("collection").innerHTML=
+
+    family.map((x,i)=>
+
+      `<button class="pet-tab"
+
+      onclick="selectPet(${i})">
+
+      ${x.emoji} ${escapeText(x.name)} · ${stage(x)}
+
+      </button>`
+
+    ).join("");
+
+  save();
+
+}
+
+function escapeText(s) {
+
+  return String(s).replace(/[&<>"']/g,c=>({
+
+    "&":"&amp;",
+
+    "<":"&lt;",
+
+    ">":"&gt;",
+
+    '"':"&quot;",
+
+    "'":"&#39;"
+
+  }[c]));
+
+}
+
+function completeTask(id) {
+
+  updateNeeds();
+
+  const p=pet();
+
+  const task=tasks.find(t=>t.id===id);
+
+  if(!task || p.completed.includes(id)) return;
+
+  p.completed.push(id);
+
+  p[task.stat]=Math.min(
+
+    100,
+
+    p[task.stat]+task.amount
+
+  );
+
+  if(id==="feed") {
+
+    p.thirst=Math.min(100,p.thirst+5);
+
+  }
+
+  document.getElementById("taskMessage").textContent=
+
+    p.name+" loved that! "+task.emoji;
+
+  render();
+
+}
+
+function selectPet(i) {
+
+  active=i;
+
+  document.getElementById("message").textContent=
+
+    "You're visiting "+pet().name+"! ♡";
+
+  currentPetIdentity="";
+
+  render();
+
+}
+
+function chooseAnimal(name) {
+
+  selectedAnimal=name;
+
+  document.getElementById("selectedAnimalText").textContent=
+
+    "Selected: "+name;
+
+  document.querySelectorAll(".animal-option").forEach(b=>{
+
+    b.classList.toggle(
+
+      "selected",
+
+      b.dataset.name===name
+
+    );
+
+  });
+
+}
+
+function buildAnimalGrid() {
+
+  document.getElementById("animalGrid").innerHTML=
+
+    animals.map(a=>
+
+      `<button class="animal-option
+
+      ${a.name===selectedAnimal?"selected":""}"
+
+      data-name="${a.name}"
+
+      onclick="chooseAnimal('${a.name}')">
+
+      <span class="emoji">${a.emoji}</span>
+
+      ${a.name}
+
+      </button>`
+
+    ).join("");
+
+}
+
+function adopt() {
+
+  const name=document.getElementById("petNameInput")
+
+    .value.trim();
+
+  if(!name) {
+
+    document.getElementById("message").textContent=
+
+      "Choose a name first! ♡";
+
+    return;
+
+  }
+
+  const animal=animals.find(
+
+    a=>a.name===selectedAnimal
+
+  );
+
+  family.push({
+
+    id:Date.now(),
+
+    name,
+
+    animal:animal.name,
+
+    emoji:animal.emoji,
+
+    born:Date.now(),
+
+    lastUpdate:Date.now(),
+
+    lastCareDate:today(),
+
+    completed:[],
+
+    ...freshNeeds()
+
+  });
+
+  active=family.length-1;
+
+  document.getElementById("petNameInput").value="";
+
+  document.getElementById("message").textContent=
+
+    "Welcome to the family, "+name+"! ♡";
+
+  currentPetIdentity="";
+
+  render();
+
+}
+
+/* Make functions available to HTML buttons */
+
+window.adopt=adopt;
+
+window.selectPet=selectPet;
+
+window.chooseAnimal=chooseAnimal;
+
+window.completeTask=completeTask;
+
+buildAnimalGrid();
+
+render();
+
+setInterval(render,60000);
 
 </script>
 
